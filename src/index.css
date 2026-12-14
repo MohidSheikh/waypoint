@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: #29334D;
+    background-color: #FFF8EC;
+  }
+
+  h1, h2, h3, h4, .font-heading {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+}
+
+.font-story {
+  font-family: 'Caveat', cursive;
+}
+
+/* Subtle warm journal dot pattern */
+.bg-journal-dots {
+  background-color: #FFF8EC;
+  background-image: radial-gradient(rgba(23, 90, 150, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Subtle paper texture card */
+.card-journal {
+  background: #FFFFFF;
+  border: 1px solid #E8DFCF;
+  border-radius: 1.25rem;
+  box-shadow: 0 4px 20px -2px rgba(41, 51, 77, 0.06), 0 1px 4px rgba(41, 51, 77, 0.04);
+}
+
+/* Dashed travel stamp border */
+.stamp-border {
+  border: 2px dashed rgba(23, 90, 150, 0.35);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FFF8EC;
+}
+::-webkit-scrollbar-thumb {
+  background: #D9CEBA;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #175A96;
+}

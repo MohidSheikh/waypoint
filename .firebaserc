@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "abc": "database-fafa0"
+  },
+  "targets": {
+    "database-fafa0": {
+      "hosting": {
+        "waypoint": [
+          "abc-5b249"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

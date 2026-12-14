@@ -37,7 +37,7 @@ export default function ExpenseSplitterPage() {
     title: '',
     category: 'Food',
     amount: '',
-    paidBy: participants[0] || 'Aarav',
+    paidBy: participants[0] || 'Ali',
     sharedBy: participants,
   });
   const [error, setError] = useState('');
@@ -139,7 +139,7 @@ export default function ExpenseSplitterPage() {
         <div className="card-journal p-5">
           <p className="text-xs font-semibold text-wp-navy-muted">Total Group Spend</p>
           <p className="mt-1 font-heading text-2xl text-wp-navy">
-            Rs. {activeExpenseSplit.totalSpend.toLocaleString('en-IN')}
+            Rs. {activeExpenseSplit.totalSpend.toLocaleString('en-PK')}
           </p>
           <p className="mt-0.5 text-[11px] text-wp-navy-muted">
             Across {expenses.length} shared expenses
@@ -148,7 +148,7 @@ export default function ExpenseSplitterPage() {
         <div className="card-journal p-5">
           <p className="text-xs font-semibold text-wp-navy-muted">Average Per Traveller</p>
           <p className="mt-1 font-heading text-2xl text-wp-blue">
-            Rs. {activeExpenseSplit.perPersonAverage.toLocaleString('en-IN')}
+            Rs. {activeExpenseSplit.perPersonAverage.toLocaleString('en-PK')}
           </p>
           <p className="mt-0.5 text-[11px] text-wp-navy-muted">
             Split among {participants.length} participants
@@ -177,7 +177,7 @@ export default function ExpenseSplitterPage() {
             type="text"
             value={form.title}
             onChange={(e) => setForm({ ...form, title: e.target.value })}
-            placeholder="Expense title (e.g. Solang Cab)"
+            placeholder="Expense title (e.g. Kalam Jeep)"
             className="rounded-xl border border-wp-border bg-wp-cream/40 px-3 py-2 text-xs font-semibold outline-none focus:border-wp-blue focus:bg-white"
           />
           <input
@@ -278,7 +278,7 @@ export default function ExpenseSplitterPage() {
                     </span>
                   </div>
                   <span className="font-heading text-base text-wp-navy">
-                    Rs. {s.amount.toLocaleString('en-IN')}
+                    Rs. {s.amount.toLocaleString('en-PK')}
                   </span>
                 </div>
               ))}
@@ -298,7 +298,7 @@ export default function ExpenseSplitterPage() {
                 <span className="font-bold text-wp-navy">{row.name}</span>
                 <div className="flex items-center gap-3">
                   <span className="text-wp-navy-muted">
-                    Paid Rs. {row.paid.toLocaleString('en-IN')}
+                    Paid Rs. {row.paid.toLocaleString('en-PK')}
                   </span>
                   <span
                     className={`font-extrabold ${
@@ -310,8 +310,8 @@ export default function ExpenseSplitterPage() {
                     }`}
                   >
                     {row.net >= 0
-                      ? `+Rs. ${row.net.toLocaleString('en-IN')}`
-                      : `-Rs. ${Math.abs(row.net).toLocaleString('en-IN')}`}
+                      ? `+Rs. ${row.net.toLocaleString('en-PK')}`
+                      : `-Rs. ${Math.abs(row.net).toLocaleString('en-PK')}`}
                   </span>
                 </div>
               </div>
@@ -334,7 +334,7 @@ export default function ExpenseSplitterPage() {
                   />
                   <YAxis hide />
                   <Tooltip
-                    formatter={(v) => `Rs. ${Number(v).toLocaleString('en-IN')}`}
+                    formatter={(v) => `Rs. ${Number(v).toLocaleString('en-PK')}`}
                     contentStyle={{
                       borderRadius: '12px',
                       border: '1px solid #E8DFCF',
@@ -375,7 +375,7 @@ export default function ExpenseSplitterPage() {
                     </div>
                     <div className="flex items-center gap-2.5 shrink-0">
                       <span className="font-heading text-sm text-wp-navy">
-                        Rs. {Number(exp.amount).toLocaleString('en-IN')}
+                        Rs. {Number(exp.amount).toLocaleString('en-PK')}
                       </span>
                       <button
                         type="button"
@@ -397,7 +397,7 @@ export default function ExpenseSplitterPage() {
       <ConfirmDialog
         open={Boolean(pendingDelete)}
         title="Delete Expense Entry?"
-        message={`Remove "${pendingDelete?.title}" (Rs. ${Number(pendingDelete?.amount || 0).toLocaleString('en-IN')}) from the shared ledger?`}
+        message={`Remove "${pendingDelete?.title}" (Rs. ${Number(pendingDelete?.amount || 0).toLocaleString('en-PK')}) from the shared ledger?`}
         confirmLabel="Delete"
         onCancel={() => setPendingDelete(null)}
         onConfirm={() => {

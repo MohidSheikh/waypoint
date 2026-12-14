@@ -69,7 +69,7 @@ export default function AuthModal({ open, onClose }) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   className="w-full rounded-xl border border-wp-border bg-wp-cream/40 px-3.5 py-2.5 text-sm text-wp-navy outline-none focus:border-wp-blue focus:bg-white"
-                  placeholder="e.g. Aarav & Meera"
+                  placeholder="e.g. Ali & Ayesha"
                 />
               </div>
 

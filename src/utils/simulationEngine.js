@@ -67,14 +67,14 @@ export function runWhatIfSimulation(trip, params) {
     }
 
     // Weather swaps
-    if (weather === 'rain' && !act.indoor && (act.category === 'Thrill' || act.title.includes('Ropeway'))) {
+    if (weather === 'rain' && !act.indoor && (act.category === 'Thrill' || act.title.includes('Jeep Safari'))) {
       const alt = {
         ...act,
         title:
-          act.title.includes('Paragliding')
-            ? 'Old Manali Artisan Cafe & Woodcraft Workshop'
-            : 'Museum of Himachal Culture & Folk Art',
-        zone: 'Old Manali',
+          act.title.includes('Chairlift')
+            ? 'Mingora Artisan Cafe & Woodcraft Workshop'
+            : 'Swat Museum Gandhara Galleries',
+        zone: act.title.includes('Chairlift') ? 'Mingora' : 'Saidu Sharif',
         indoor: true,
         category: 'Culture',
         cost: Math.min(act.cost, 950),
@@ -89,11 +89,11 @@ export function runWhatIfSimulation(trip, params) {
       return;
     }
 
-    if (weather === 'snow' && (act.zone === 'Atal Tunnel' || act.zone === 'Lahaul Valley')) {
+    if (weather === 'snow' && (act.zone === 'Kalam' || act.zone === 'Ushu Forest')) {
       const alt = {
         ...act,
-        title: 'Naggar Castle Heritage & Pine Viewpoint',
-        zone: 'Naggar',
+        title: 'White Palace Marghazar & Pine Viewpoint',
+        zone: 'Marghazar',
         cost: Math.min(act.cost, 900),
         notes: 'Lower-valley scenic route safe during early snowfall.',
       };
@@ -109,8 +109,8 @@ export function runWhatIfSimulation(trip, params) {
     if (weather === 'fog' && act.title.includes('Photography')) {
       const alt = {
         ...act,
-        title: 'Himalayan Bakery & Cozy Story Lounge',
-        zone: 'Old Manali',
+        title: 'Mingora Bakery & Cozy Story Lounge',
+        zone: 'Mingora',
         indoor: true,
         cost: 650,
         notes: 'Swapped low-visibility ridge viewpoint for warm cafe stop.',
@@ -128,20 +128,20 @@ export function runWhatIfSimulation(trip, params) {
     if (budgetDeltaPct <= -10 && act.cost >= 1400) {
       let replacementTitle = act.title;
       let newCost = Math.round(act.cost * 0.45);
-      let reason = `Trimmed cost to stay within Rs. ${newBudgetLimit.toLocaleString('en-IN')}`;
+      let reason = `Trimmed cost to stay within Rs. ${newBudgetLimit.toLocaleString('en-PK')}`;
 
-      if (act.title.includes('Paragliding')) {
-        replacementTitle = 'Solang Snow Trail & Guided Meadow Walk';
+      if (act.title.includes('Chairlift')) {
+        replacementTitle = 'Malam Jabba Snow Trail & Guided Meadow Walk';
         newCost = 900;
-        reason = 'Replaced paid tandem flight with scenic snow trail';
-      } else if (act.title.includes('Atal Tunnel')) {
-        replacementTitle = 'Shared Cab Rohtang Foothills Loop';
+        reason = 'Replaced paid chairlift & zipline with scenic snow trail';
+      } else if (act.title.includes('Kalam')) {
+        replacementTitle = 'Shared Wagon Kalam Valley Loop';
         newCost = 850;
         reason = 'Switched to shared valley transport';
-      } else if (act.title.includes('Ropeway')) {
-        replacementTitle = 'Solang Valley Riverside Picnic & Walk';
+      } else if (act.title.includes('Jeep Safari')) {
+        replacementTitle = 'Ushu Forest Riverside Picnic & Walk';
         newCost = 400;
-        reason = 'Replaced gondola ticket with zero-queue riverside stop';
+        reason = 'Replaced jeep hire with zero-queue riverside stop';
       }
 
       const alt = {
@@ -177,8 +177,8 @@ export function runWhatIfSimulation(trip, params) {
   if (extraDays > 0) {
     const bonusStops = [
       {
-        title: 'Naggar Heritage Castle & Apple Orchards',
-        zone: 'Naggar',
+        title: 'White Palace Heritage & Orchard Walk',
+        zone: 'Marghazar',
         startTime: '10:30',
         durationMins: 150,
         transitFromPrevMins: 35,
@@ -186,12 +186,12 @@ export function runWhatIfSimulation(trip, params) {
         category: 'Culture',
         energy: 'Low',
         indoor: false,
-        image: '/images/hidimba-temple.jpg',
+        image: '/images/hunza.jpg',
         notes: 'Added extra-day heritage exploration to spread pace comfortably.',
       },
       {
-        title: 'Beas Valley Sunset Tea & Sketching',
-        zone: 'Old Manali',
+        title: 'Swat River Sunset Tea & Sketching',
+        zone: 'Fizagat',
         startTime: '15:30',
         durationMins: 100,
         transitFromPrevMins: 25,
@@ -199,7 +199,7 @@ export function runWhatIfSimulation(trip, params) {
         category: 'Relax',
         energy: 'Low',
         indoor: true,
-        image: '/images/old-manali.jpg',
+        image: '/images/mountain-cafe.jpg',
         notes: 'Unscheduled slow afternoon added for extended itinerary.',
       },
     ];
@@ -235,7 +235,7 @@ export function runWhatIfSimulation(trip, params) {
 
   const weatherLabels = {
     clear: 'Clear Mountain Sun',
-    rain: 'Heavy Himalayan Rain',
+    rain: 'Heavy Monsoon Rain',
     snow: 'Early Snowfall',
     fog: 'Morning Valley Fog',
   };

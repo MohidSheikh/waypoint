@@ -29,7 +29,7 @@ import {
 import { useWaypoint } from '../context/WaypointContext';
 import { RECOMMENDED_POOL } from '../data/waypointData';
 import { parseTimeToMinutes } from '../utils/chaosEngine';
-import { ManaliValleyMap } from '../components/Illustrations';
+import { SwatValleyMap } from '../components/Illustrations';
 
 const BUDGET_COLORS = ['#175A96', '#F47759', '#FFD66B'];
 
@@ -167,7 +167,7 @@ export default function TripDashboardPage() {
           <div>
             <p className="text-xs font-semibold text-wp-navy-muted">Estimated Budget</p>
             <p className="mt-1 font-heading text-2xl text-wp-navy">
-              Rs. {estimatedCost.toLocaleString('en-IN')}
+              Rs. {estimatedCost.toLocaleString('en-PK')}
             </p>
             <p
               className={`mt-0.5 text-[11px] font-semibold ${
@@ -175,8 +175,8 @@ export default function TripDashboardPage() {
               }`}
             >
               {remainingBudget >= 0
-                ? `Rs. ${remainingBudget.toLocaleString('en-IN')} buffer left`
-                : `Rs. ${Math.abs(remainingBudget).toLocaleString('en-IN')} over cap`}
+                ? `Rs. ${remainingBudget.toLocaleString('en-PK')} buffer left`
+                : `Rs. ${Math.abs(remainingBudget).toLocaleString('en-PK')} over cap`}
             </p>
           </div>
           <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-wp-yellow-soft text-wp-navy">
@@ -328,7 +328,7 @@ export default function TripDashboardPage() {
                         className="flex items-center gap-3.5 rounded-2xl border border-wp-border bg-wp-cream/30 p-3.5 hover:bg-white transition"
                       >
                         <img
-                          src={act.image || '/images/manali-hero.jpg'}
+                          src={act.image || '/images/swat-valley.jpg'}
                           alt={act.title}
                           className="h-14 w-18 sm:w-20 shrink-0 rounded-xl object-cover"
                         />
@@ -348,7 +348,7 @@ export default function TripDashboardPage() {
                           </h3>
                         </div>
                         <span className="shrink-0 rounded-lg bg-white border border-wp-border px-2.5 py-1 text-xs font-bold text-wp-navy">
-                          Rs. {Number(act.cost).toLocaleString('en-IN')}
+                          Rs. {Number(act.cost).toLocaleString('en-PK')}
                         </span>
                       </div>
                     ))
@@ -362,7 +362,7 @@ export default function TripDashboardPage() {
                   <h3 className="font-heading text-base text-wp-navy">Interactive Valley Map</h3>
                   <span className="text-[11px] text-wp-navy-muted">Tap a pin to filter</span>
                 </div>
-                <ManaliValleyMap
+                <SwatValleyMap
                   activities={activeTrip.activities}
                   selectedZone={selectedZone}
                   onSelectZone={setSelectedZone}
@@ -385,8 +385,8 @@ export default function TripDashboardPage() {
                 <div>
                   <h3 className="font-heading text-lg text-wp-navy">Illustrative Budget Split</h3>
                   <p className="text-xs text-wp-navy-muted">
-                    Total Rs. {estimatedCost.toLocaleString('en-IN')} vs Rs.{' '}
-                    {activeTrip.budgetLimit.toLocaleString('en-IN')} limit
+                    Total Rs. {estimatedCost.toLocaleString('en-PK')} vs Rs.{' '}
+                    {activeTrip.budgetLimit.toLocaleString('en-PK')} limit
                   </p>
                 </div>
 
@@ -408,7 +408,7 @@ export default function TripDashboardPage() {
                         </Pie>
                         <Tooltip
                           formatter={(value) => [
-                            `Rs. ${Number(value).toLocaleString('en-IN')}`,
+                            `Rs. ${Number(value).toLocaleString('en-PK')}`,
                             'Estimate',
                           ]}
                           contentStyle={{
@@ -435,7 +435,7 @@ export default function TripDashboardPage() {
                           {item.name}
                         </span>
                         <span className="font-bold text-wp-navy">
-                          Rs. {item.value.toLocaleString('en-IN')}
+                          Rs. {item.value.toLocaleString('en-PK')}
                         </span>
                       </div>
                     ))}

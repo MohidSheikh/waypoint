@@ -200,7 +200,7 @@ export default function PlanBPage() {
         <div>
           <p className="font-heading text-base text-wp-navy">
             {activeTrip.activePlanBId
-              ? 'Plan B swaps are currently applied to your active Manali itinerary.'
+              ? 'Plan B swaps are currently applied to your active Swat itinerary.'
               : 'Ready to test Plan B on your live schedule?'}
           </p>
           <p className="text-xs text-wp-navy-muted">

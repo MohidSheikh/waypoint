@@ -58,13 +58,13 @@ export default function ChaosDetectorPage() {
     addActivity({
       day: 2,
       title: 'Last-Minute River Crossing Detour',
-      zone: 'Atal Tunnel',
+      zone: 'Kalam',
       startTime: '09:45',
       durationMins: 120,
       transitFromPrevMins: 45,
       cost: 2800,
       category: 'Thrill',
-      image: '/images/manali-hero.jpg',
+      image: '/images/swat-valley.jpg',
       notes: 'Simulated tight schedule overlap to test Chaos Detector.',
     });
   };

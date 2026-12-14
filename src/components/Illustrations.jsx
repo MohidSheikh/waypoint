@@ -51,7 +51,7 @@ export function HeroAdventureIllustration() {
           className="absolute right-5 top-5 z-10 hidden sm:flex flex-col items-center rounded-xl border-2 border-dashed border-wp-coral/70 bg-white/90 px-3 py-1.5 backdrop-blur-sm shadow-sm"
         >
           <span className="text-[10px] font-bold tracking-widest text-wp-coral uppercase">
-            MANALI • 2,050M
+            SWAT • 980M
           </span>
           <span className="font-story text-base font-bold text-wp-navy leading-tight">
             10–14 Mar 2027
@@ -258,17 +258,17 @@ export function HeroAdventureIllustration() {
 /**
  * Interactive Illustrated Valley Map for Trip Dashboard
  */
-export function ManaliValleyMap({ activities = [], selectedZone, onSelectZone }) {
+export function SwatValleyMap({ activities = [], selectedZone, onSelectZone }) {
   const zones = [
-    { id: 'Atal Tunnel', x: 110, y: 65, label: 'Atal Tunnel', elev: '3,070m' },
-    { id: 'Lahaul Valley', x: 225, y: 52, label: 'Sissu & Lahaul', elev: '3,120m' },
-    { id: 'Solang Valley', x: 155, y: 138, label: 'Solang Valley', elev: '2,560m' },
-    { id: 'Gulaba Ridge', x: 280, y: 120, label: 'Gulaba Ridge', elev: '2,800m' },
-    { id: 'Vashisht', x: 350, y: 188, label: 'Vashisht Springs', elev: '2,120m' },
-    { id: 'Old Manali', x: 215, y: 205, label: 'Old Manali', elev: '2,050m' },
-    { id: 'Dhungri Forest', x: 145, y: 235, label: 'Hidimba Forest', elev: '2,040m' },
-    { id: 'Mall Road', x: 270, y: 252, label: 'Mall Road', elev: '1,950m' },
-    { id: 'Naggar', x: 372, y: 268, label: 'Naggar Corridor', elev: '1,800m' },
+    { id: 'Kalam', x: 110, y: 65, label: 'Kalam Valley', elev: '2,000m' },
+    { id: 'Ushu Forest', x: 225, y: 52, label: 'Ushu & Mahodand', elev: '2,300m' },
+    { id: 'Malam Jabba', x: 155, y: 138, label: 'Malam Jabba', elev: '2,600m' },
+    { id: 'Gabin Jabba', x: 280, y: 120, label: 'Gabin Jabba', elev: '2,500m' },
+    { id: 'Fizagat', x: 350, y: 188, label: 'Fizagat Riverside', elev: '970m' },
+    { id: 'Mingora', x: 215, y: 205, label: 'Mingora Bazaar', elev: '980m' },
+    { id: 'Saidu Sharif', x: 145, y: 235, label: 'Saidu Heritage', elev: '1,000m' },
+    { id: 'Madyan', x: 270, y: 252, label: 'Madyan Riverside', elev: '1,320m' },
+    { id: 'Marghazar', x: 372, y: 268, label: 'Marghazar Palace', elev: '1,280m' },
   ];
 
   return (
@@ -279,7 +279,7 @@ export function ManaliValleyMap({ activities = [], selectedZone, onSelectZone })
         <path d="M10 155C105 120 200 135 285 168C355 195 415 170 455 148" stroke="#D8E8F5" strokeWidth="1.6" />
         <path d="M15 235C110 210 215 230 305 265C370 288 425 272 455 258" stroke="#E8DFCF" strokeWidth="1.6" />
 
-        {/* Beas River Winding Path */}
+        {/* Swat River Winding Path */}
         <path
           d="M158 142C195 165 215 195 236 225C255 254 295 272 365 292"
           stroke="#89BCE6"

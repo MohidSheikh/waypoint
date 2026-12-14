@@ -92,7 +92,7 @@ export default function MemoryLanePage() {
     `WAYPOINT TRAVEL STORY: ${activeTrip.title}`,
     `Destination: ${activeTrip.destination}`,
     `Dates: ${activeTrip.dates} | Travellers: ${activeTrip.travellersLabel}`,
-    `Planned Stops: ${activeTrip.activities.length} | Est. Budget: Rs. ${estimatedCost.toLocaleString('en-IN')}`,
+    `Planned Stops: ${activeTrip.activities.length} | Est. Budget: Rs. ${estimatedCost.toLocaleString('en-PK')}`,
     '',
     `Journal Note: "${activeMemories.coverNote}"`,
     '',

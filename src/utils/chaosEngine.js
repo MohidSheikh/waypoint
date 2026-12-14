@@ -234,13 +234,13 @@ export function analyzeItineraryChaos(trip) {
       id: 'budget-exceeded',
       severity: 'critical',
       category: 'Budget Exceeding',
-      title: `Estimated spend exceeds budget by Rs. ${budgetDiff.toLocaleString('en-IN')}`,
-      detail: `Current total is Rs. ${estimatedCost.toLocaleString('en-IN')} against your Rs. ${budgetLimit.toLocaleString('en-IN')} limit.`,
+      title: `Estimated spend exceeds budget by Rs. ${budgetDiff.toLocaleString('en-PK')}`,
+      detail: `Current total is Rs. ${estimatedCost.toLocaleString('en-PK')} against your Rs. ${budgetLimit.toLocaleString('en-PK')} limit.`,
     });
     recommendations.push({
       id: 'fix-budget',
       actionType: 'trim_budget',
-      text: `Trim Rs. ${budgetDiff.toLocaleString('en-IN')} or test a -20% budget optimization in the What If Simulator.`,
+      text: `Trim Rs. ${budgetDiff.toLocaleString('en-PK')} or test a -20% budget optimization in the What If Simulator.`,
       impact: `+${penalty} pts`,
     });
   }
@@ -282,7 +282,7 @@ export function analyzeItineraryChaos(trip) {
     {
       label: 'Budget',
       status: isOverBudget
-        ? `Over by Rs. ${budgetDiff.toLocaleString('en-IN')}`
+        ? `Over by Rs. ${budgetDiff.toLocaleString('en-PK')}`
         : 'Within limit',
       ok: !isOverBudget,
       tone: isOverBudget ? 'bad' : 'good',

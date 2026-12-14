@@ -417,7 +417,7 @@ export default function AppShell() {
       <ConfirmDialog
         open={resetConfirmOpen}
         title="Reset Demo Workspace?"
-        message="This will restore Manali Adventure, Adventure DNA, packing lists, expenses, and memories back to initial demo defaults."
+        message="This will restore Swat Valley Adventure, Adventure DNA, packing lists, expenses, and memories back to initial demo defaults."
         confirmLabel="Reset Workspace"
         onCancel={() => setResetConfirmOpen(false)}
         onConfirm={() => {

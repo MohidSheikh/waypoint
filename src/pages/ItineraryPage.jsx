@@ -29,7 +29,7 @@ export default function ItineraryPage() {
   const [form, setForm] = useState({
     day: 4,
     title: '',
-    zone: 'Old Manali',
+    zone: 'Mingora',
     startTime: '14:30',
     durationMins: 90,
     cost: 750,
@@ -47,16 +47,16 @@ export default function ItineraryPage() {
     addActivity({
       ...form,
       image:
-        form.zone === 'Solang Valley'
-          ? '/images/solang-valley.jpg'
-          : form.zone === 'Old Manali'
-          ? '/images/old-manali.jpg'
-          : '/images/manali-hero.jpg',
+        form.zone === 'Malam Jabba'
+          ? '/images/malam-jabba.jpg'
+          : form.zone === 'Mingora'
+          ? '/images/mountain-cafe.jpg'
+          : '/images/swat-valley.jpg',
     });
     setForm({
       day: form.day,
       title: '',
-      zone: 'Old Manali',
+      zone: 'Mingora',
       startTime: '14:30',
       durationMins: 90,
       cost: 750,
@@ -141,14 +141,14 @@ export default function ItineraryPage() {
                 onChange={(e) => setForm({ ...form, zone: e.target.value })}
                 className="w-full rounded-xl border border-wp-border bg-wp-cream/40 px-3.5 py-2.5 text-sm outline-none focus:border-wp-blue focus:bg-white"
               >
-                <option>Old Manali</option>
-                <option>Solang Valley</option>
-                <option>Dhungri Forest</option>
-                <option>Atal Tunnel</option>
-                <option>Lahaul Valley</option>
-                <option>Vashisht</option>
-                <option>Mall Road</option>
-                <option>Naggar</option>
+                <option>Mingora</option>
+                <option>Malam Jabba</option>
+                <option>Saidu Sharif</option>
+                <option>Kalam</option>
+                <option>Ushu Forest</option>
+                <option>Fizagat</option>
+                <option>Madyan</option>
+                <option>Marghazar</option>
               </select>
             </div>
 
@@ -260,7 +260,7 @@ export default function ItineraryPage() {
                     {dayInfo?.status || 'Balanced'}
                   </span>
                   <span className="rounded-xl bg-white border border-wp-border px-3 py-1 text-xs font-bold text-wp-navy">
-                    Rs. {dayCost.toLocaleString('en-IN')}
+                    Rs. {dayCost.toLocaleString('en-PK')}
                   </span>
                 </div>
               </div>
@@ -282,7 +282,7 @@ export default function ItineraryPage() {
                       >
                         <div className="flex items-start gap-3.5 min-w-0">
                           <img
-                            src={act.image || '/images/manali-hero.jpg'}
+                            src={act.image || '/images/swat-valley.jpg'}
                             alt={act.title}
                             className="h-16 w-20 shrink-0 rounded-xl object-cover"
                           />

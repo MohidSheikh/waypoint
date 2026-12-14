@@ -30,7 +30,7 @@ export default function SurpriseMePage() {
     if (d.includes('skardu')) return 'Skardu';
     if (d.includes('naran')) return 'Naran';
     if (d.includes('kyoto')) return 'Kyoto';
-    return 'Manali';
+    return 'Swat';
   }, [activeTrip?.destination]);
 
   const [filters, setFilters] = useState({
@@ -88,7 +88,7 @@ export default function SurpriseMePage() {
           : activeSuggestion.category === 'Outdoor Activities'
           ? 'Thrill'
           : 'Nature',
-      image: '/images/old-manali.jpg',
+      image: '/images/mountain-cafe.jpg',
       notes: `Surprise Me! pick — ${activeSuggestion.description}`,
     });
   };
@@ -150,7 +150,7 @@ export default function SurpriseMePage() {
             }}
             className="w-full rounded-xl border border-wp-border bg-wp-cream/40 px-3 py-2.5 text-xs font-bold text-wp-navy outline-none focus:border-wp-blue"
           >
-            <option value="Manali">Manali</option>
+            <option value="Swat">Swat</option>
             <option value="Hunza">Hunza</option>
             <option value="Skardu">Skardu</option>
             <option value="Naran">Naran</option>

@@ -138,7 +138,7 @@ export default function MyTripsPage() {
               <input
                 type="text"
                 required
-                placeholder="e.g. Spiti Summer Loop"
+                placeholder="e.g. Hunza Summer Loop"
                 value={newForm.title}
                 onChange={(e) => setNewForm({ ...newForm, title: e.target.value })}
                 className="w-full rounded-xl border border-wp-border bg-wp-cream/40 px-3.5 py-2.5 text-sm outline-none focus:border-wp-blue focus:bg-white"
@@ -149,7 +149,7 @@ export default function MyTripsPage() {
               <input
                 type="text"
                 required
-                placeholder="e.g. Spiti Valley, HP"
+                placeholder="e.g. Hunza Valley, GB"
                 value={newForm.destination}
                 onChange={(e) => setNewForm({ ...newForm, destination: e.target.value })}
                 className="w-full rounded-xl border border-wp-border bg-wp-cream/40 px-3.5 py-2.5 text-sm outline-none focus:border-wp-blue focus:bg-white"
@@ -332,7 +332,7 @@ export default function MyTripsPage() {
                   </div>
                   <div className="flex items-center gap-2 text-wp-navy-muted">
                     <Wallet className="h-4 w-4 text-wp-green-dark shrink-0" />
-                    <span>Rs. {estCost.toLocaleString('en-IN')}</span>
+                    <span>Rs. {estCost.toLocaleString('en-PK')}</span>
                   </div>
                   <div className="flex items-center gap-2 text-wp-navy font-semibold">
                     <span>{trip.days} Days • {trip.activities.length} Stops</span>
@@ -395,7 +395,7 @@ export default function MyTripsPage() {
                 </div>
                 <div className="mt-4 flex items-center justify-between">
                   <span className="text-xs font-semibold text-wp-navy-muted">
-                    {starter.days} Days • Rs. {starter.budgetLimit.toLocaleString('en-IN')}
+                    {starter.days} Days • Rs. {starter.budgetLimit.toLocaleString('en-PK')}
                   </span>
                   <button
                     type="button"

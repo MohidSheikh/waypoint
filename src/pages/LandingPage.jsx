@@ -17,7 +17,7 @@ import {
   X,
 } from 'lucide-react';
 import { WaypointLogo, HeroAdventureIllustration } from '../components/Illustrations';
-import { EXPLORE_STARTER_TRIPS, INITIAL_MANALI_TRIP } from '../data/waypointData';
+import { EXPLORE_STARTER_TRIPS, INITIAL_DEMO_TRIP } from '../data/waypointData';
 import { useWaypoint } from '../context/WaypointContext';
 import AuthModal from '../components/AuthModal';
 
@@ -116,8 +116,8 @@ export default function LandingPage() {
   const navigate = useNavigate();
 
   const handleOpenDestination = (trip) => {
-    if (trip.id === INITIAL_MANALI_TRIP.id) {
-      setActiveTripId(INITIAL_MANALI_TRIP.id);
+    if (trip.id === INITIAL_DEMO_TRIP.id) {
+      setActiveTripId(INITIAL_DEMO_TRIP.id);
     } else {
       loadStarterTrip(trip);
     }
@@ -348,7 +348,7 @@ export default function LandingPage() {
               to="/app/dashboard"
               className="inline-flex items-center gap-2 text-sm font-bold text-wp-blue hover:text-wp-coral transition"
             >
-              Open Live Manali Demo
+              Open Live Swat Demo
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -459,8 +459,8 @@ export default function LandingPage() {
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {[
               {
-                ...INITIAL_MANALI_TRIP,
-                tagline: 'Snow passes, cedar shrines, Solang thermals & Old Manali cafes.',
+                ...INITIAL_DEMO_TRIP,
+                tagline: 'Snowy chairlifts, Gandhara stupas, Kalam pine forests & Mingora bazaar cafes.',
               },
               ...EXPLORE_STARTER_TRIPS,
             ].map((trip) => (
@@ -493,7 +493,7 @@ export default function LandingPage() {
                     <p className="text-sm text-wp-navy-muted">{trip.tagline}</p>
                     <div className="flex items-center justify-between text-xs font-semibold text-wp-navy border-t border-wp-border pt-3">
                       <span>{trip.dates}</span>
-                      <span>Est. Budget: Rs. {trip.budgetLimit.toLocaleString('en-IN')}</span>
+                      <span>Est. Budget: Rs. {trip.budgetLimit.toLocaleString('en-PK')}</span>
                     </div>
                   </div>
                 </div>
@@ -538,7 +538,7 @@ export default function LandingPage() {
               to="/app/dashboard"
               className="inline-flex items-center gap-2 rounded-2xl border border-white/25 bg-white/10 px-6 py-4 text-base font-bold text-white hover:bg-white/20 transition"
             >
-              Explore Manali Dashboard
+              Explore Swat Dashboard
             </Link>
           </div>
         </div>

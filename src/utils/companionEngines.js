@@ -216,21 +216,20 @@ export function calculateGroupCompatibility(travellers) {
  * 3. Travel Time Reality Check (Predefined Prototype Zone Matrix)
  */
 const ZONE_DISTANCE_MAP = {
-  'Old Manali|Dhungri Forest': { km: 3.2, mins: 18 },
-  'Old Manali|Solang Valley': { km: 14.0, mins: 40 },
-  'Old Manali|Mall Road': { km: 2.5, mins: 15 },
-  'Old Manali|Vashisht': { km: 4.5, mins: 22 },
-  'Old Manali|Atal Tunnel': { km: 26.0, mins: 55 },
-  'Old Manali|Naggar': { km: 22.0, mins: 50 },
-  'Solang Valley|Atal Tunnel': { km: 12.5, mins: 30 },
-  'Solang Valley|Lahaul Valley': { km: 24.0, mins: 50 },
-  'Solang Valley|Gulaba Ridge': { km: 11.0, mins: 30 },
-  'Atal Tunnel|Lahaul Valley': { km: 12.0, mins: 28 },
-  'Lahaul Valley|Solang Valley': { km: 24.0, mins: 45 },
-  'Gulaba Ridge|Mall Road': { km: 19.0, mins: 45 },
-  'Dhungri Forest|Vashisht': { km: 5.5, mins: 25 },
-  'Vashisht|Old Manali': { km: 4.5, mins: 22 },
-  'Naggar|Mall Road': { km: 21.0, mins: 48 },
+  'Mingora|Saidu Sharif': { km: 3.0, mins: 15 },
+  'Mingora|Fizagat': { km: 3.5, mins: 15 },
+  'Mingora|Malam Jabba': { km: 40.0, mins: 75 },
+  'Mingora|Marghazar': { km: 15.0, mins: 35 },
+  'Mingora|Madyan': { km: 55.0, mins: 90 },
+  'Mingora|Kalam': { km: 100.0, mins: 180 },
+  'Saidu Sharif|Fizagat': { km: 4.0, mins: 15 },
+  'Saidu Sharif|Marghazar': { km: 12.0, mins: 30 },
+  'Fizagat|Malam Jabba': { km: 42.0, mins: 80 },
+  'Madyan|Bahrain': { km: 10.0, mins: 20 },
+  'Madyan|Kalam': { km: 45.0, mins: 90 },
+  'Bahrain|Kalam': { km: 35.0, mins: 70 },
+  'Kalam|Ushu Forest': { km: 8.0, mins: 25 },
+  'Malam Jabba|Gabin Jabba': { km: 60.0, mins: 120 },
 };
 
 export function lookupRouteEstimate(zoneA, zoneB) {
@@ -455,8 +454,8 @@ export function calculateTravelReadiness({ trip, readinessChecks, packingItems }
       done: budgetReady,
       score: budgetReady ? 15 : 6,
       actionText: budgetReady
-        ? `Estimated Rs. ${estCost.toLocaleString('en-IN')} is within your Rs. ${budgetLimit.toLocaleString('en-IN')} cap`
-        : `Trim Rs. ${(estCost - budgetLimit).toLocaleString('en-IN')} in What If Simulator`,
+        ? `Estimated Rs. ${estCost.toLocaleString('en-PK')} is within your Rs. ${budgetLimit.toLocaleString('en-PK')} cap`
+        : `Trim Rs. ${(estCost - budgetLimit).toLocaleString('en-PK')} in What If Simulator`,
       link: '/app/simulator',
     },
     {

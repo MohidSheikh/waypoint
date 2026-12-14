@@ -26,7 +26,7 @@ import { runWhatIfSimulation } from '../utils/simulationEngine';
 
 const WEATHER_OPTIONS = [
   { id: 'clear', label: 'Clear Mountain Sun' },
-  { id: 'rain', label: 'Heavy Himalayan Rain' },
+  { id: 'rain', label: 'Heavy Monsoon Rain' },
   { id: 'snow', label: 'Early Snowfall' },
   { id: 'fog', label: 'Morning Valley Fog' },
 ];
@@ -186,7 +186,7 @@ export default function WhatIfSimulatorPage() {
                 Target: Rs.{' '}
                 {Math.round(
                   activeTrip.budgetLimit * (1 + draftParams.budgetDeltaPct / 100)
-                ).toLocaleString('en-IN')}
+                ).toLocaleString('en-PK')}
               </span>
               <span>+30%</span>
             </div>
@@ -334,10 +334,10 @@ export default function WhatIfSimulatorPage() {
               </span>
               <div className="space-y-1">
                 <p className="font-heading text-2xl text-wp-navy">
-                  Rs. {sim.original.estimatedCost.toLocaleString('en-IN')}
+                  Rs. {sim.original.estimatedCost.toLocaleString('en-PK')}
                 </p>
                 <p className="text-xs text-wp-navy-muted">
-                  Budget Ceiling: Rs. {sim.original.budgetLimit.toLocaleString('en-IN')}
+                  Budget Ceiling: Rs. {sim.original.budgetLimit.toLocaleString('en-PK')}
                 </p>
               </div>
               <div className="pt-2 border-t border-wp-border text-xs text-wp-navy flex justify-between">
@@ -354,10 +354,10 @@ export default function WhatIfSimulatorPage() {
               </span>
               <div className="space-y-1">
                 <p className="font-heading text-2xl text-wp-blue">
-                  Rs. {sim.modified.estimatedCost.toLocaleString('en-IN')}
+                  Rs. {sim.modified.estimatedCost.toLocaleString('en-PK')}
                 </p>
                 <p className="text-xs text-wp-navy-muted">
-                  New Budget Target: Rs. {sim.modified.budgetLimit.toLocaleString('en-IN')}
+                  New Budget Target: Rs. {sim.modified.budgetLimit.toLocaleString('en-PK')}
                 </p>
               </div>
               <div className="pt-2 border-t border-wp-border text-xs text-wp-navy flex justify-between font-semibold">
@@ -376,10 +376,10 @@ export default function WhatIfSimulatorPage() {
               <div className="space-y-1">
                 <p className="font-heading text-2xl text-wp-navy">
                   {sim.potentialSavings > 0
-                    ? `Save Rs. ${sim.potentialSavings.toLocaleString('en-IN')}`
+                    ? `Save Rs. ${sim.potentialSavings.toLocaleString('en-PK')}`
                     : sim.budgetDiff === 0
                     ? 'No Cost Change'
-                    : `+Rs. ${sim.budgetDiff.toLocaleString('en-IN')} Delta`}
+                    : `+Rs. ${sim.budgetDiff.toLocaleString('en-PK')} Delta`}
                 </p>
                 <p className="text-xs text-wp-navy-muted">
                   {sim.withinNewBudget
@@ -413,7 +413,7 @@ export default function WhatIfSimulatorPage() {
                     />
                     <YAxis hide />
                     <Tooltip
-                      formatter={(v) => `Rs. ${Number(v).toLocaleString('en-IN')}`}
+                      formatter={(v) => `Rs. ${Number(v).toLocaleString('en-PK')}`}
                       contentStyle={{
                         borderRadius: '12px',
                         border: '1px solid #E8DFCF',

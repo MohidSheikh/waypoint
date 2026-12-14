@@ -55,7 +55,7 @@ export default function GroupPlanningPage() {
   const [newMember, setNewMember] = useState('');
   const [newSuggestion, setNewSuggestion] = useState({
     title: '',
-    zone: 'Old Manali',
+    zone: 'Mingora',
     cost: 800,
     category: 'Culture',
   });
@@ -88,7 +88,7 @@ export default function GroupPlanningPage() {
     e.preventDefault();
     if (!newSuggestion.title.trim()) return;
     addGroupSuggestion(newSuggestion);
-    setNewSuggestion({ title: '', zone: 'Old Manali', cost: 800, category: 'Culture' });
+    setNewSuggestion({ title: '', zone: 'Mingora', cost: 800, category: 'Culture' });
   };
 
   const handleGenerateGroupItinerary = () => {
@@ -109,11 +109,11 @@ export default function GroupPlanningPage() {
       energy: 'Medium',
       indoor: false,
       image:
-        item.zone === 'Solang Valley'
-          ? '/images/solang-valley.jpg'
-          : item.zone === 'Old Manali'
-          ? '/images/old-manali.jpg'
-          : '/images/manali-hero.jpg',
+        item.zone === 'Malam Jabba'
+          ? '/images/malam-jabba.jpg'
+          : item.zone === 'Mingora'
+          ? '/images/mountain-cafe.jpg'
+          : '/images/swat-valley.jpg',
       notes: `Group consensus pick (${item.metrics.consensusPct}% match) proposed by ${item.proposedBy}.`,
     }));
 
@@ -272,7 +272,7 @@ export default function GroupPlanningPage() {
                         </span>
                         <span>{sug.zone}</span>
                         <span>•</span>
-                        <span>Rs. {sug.cost.toLocaleString('en-IN')}</span>
+                        <span>Rs. {sug.cost.toLocaleString('en-PK')}</span>
                         <span>•</span>
                         <span>by {sug.proposedBy}</span>
                       </div>

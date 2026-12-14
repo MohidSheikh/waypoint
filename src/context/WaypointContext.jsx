@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
 import {
-  INITIAL_MANALI_TRIP,
+  INITIAL_DEMO_TRIP,
   INITIAL_GROUP_STATE,
   INITIAL_MEMORIES,
   PLAN_B_SCENARIOS,
@@ -38,7 +38,7 @@ const defaultDnaAnswers = {
 
 const defaultState = {
   user: {
-    name: 'Aarav & Meera',
+    name: 'Ali & Ayesha',
     email: 'explorers@waypoint.demo',
     isLoggedIn: false,
   },
@@ -46,62 +46,147 @@ const defaultState = {
   dnaCompleted: false,
   destinationDiscovered: false,
   adventureStartedByTrip: {},
-  trips: [INITIAL_MANALI_TRIP],
-  activeTripId: INITIAL_MANALI_TRIP.id,
+  trips: [INITIAL_DEMO_TRIP],
+  activeTripId: INITIAL_DEMO_TRIP.id,
   originalTripSnapshots: {},
   groupState: INITIAL_GROUP_STATE,
   compatibilityGroup: INITIAL_COMPATIBILITY_GROUP,
   packingByTrip: {
-    [INITIAL_MANALI_TRIP.id]: generatePackingListForTrip(
-      INITIAL_MANALI_TRIP,
+    [INITIAL_DEMO_TRIP.id]: generatePackingListForTrip(
+      INITIAL_DEMO_TRIP,
       defaultDnaAnswers
     ),
   },
   expensesByTrip: {
-    [INITIAL_MANALI_TRIP.id]: INITIAL_EXPENSE_DATA,
+    [INITIAL_DEMO_TRIP.id]: INITIAL_EXPENSE_DATA,
   },
   readinessByTrip: {
-    [INITIAL_MANALI_TRIP.id]: {
+    [INITIAL_DEMO_TRIP.id]: {
       accommodationConfirmed: true,
       transportConfirmed: true,
       documentsVerified: true,
     },
   },
   passportByTrip: {
-    [INITIAL_MANALI_TRIP.id]: {
+    [INITIAL_DEMO_TRIP.id]: {
       notes:
-        'Atal Tunnel closes briefly for snow clearing on heavy snowfall mornings. Keep cash ready for Solang & Old Manali cafes.',
-      contacts: DEFAULT_PASSPORT_CONTACTS.manali,
+        'The Kalam road can close briefly for landslide or snow clearing. Keep cash ready for Malam Jabba and Mingora bazaar stalls.',
+      contacts: DEFAULT_PASSPORT_CONTACTS.swat,
     },
   },
   memoriesByTrip: {
-    [INITIAL_MANALI_TRIP.id]: INITIAL_MEMORIES,
+    [INITIAL_DEMO_TRIP.id]: INITIAL_MEMORIES,
   },
 };
 
+// Image files renamed during the Pakistan localization; remap paths saved by older versions.
+const LEGACY_IMAGE_PATHS = {
+  '/images/manali-hero.jpg': '/images/swat-valley.jpg',
+  '/images/old-manali.jpg': '/images/mountain-cafe.jpg',
+  '/images/solang-valley.jpg': '/images/malam-jabba.jpg',
+  '/images/hidimba-temple.jpg': '/images/hunza.jpg',
+};
+
+const isPlainObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
+
+const migrateImagePath = (url) => LEGACY_IMAGE_PATHS[url] || url;
+
+function sanitizeTrip(trip) {
+  if (!isPlainObject(trip) || typeof trip.id !== 'string') return null;
+  return {
+    ...trip,
+    title: typeof trip.title === 'string' ? trip.title : 'Untitled Adventure',
+    destination: typeof trip.destination === 'string' ? trip.destination : 'Pakistan',
+    dates: typeof trip.dates === 'string' ? trip.dates : '',
+    days: Number(trip.days) > 0 ? Number(trip.days) : 1,
+    budgetLimit: Number(trip.budgetLimit) || 0,
+    heroImage: migrateImagePath(trip.heroImage),
+    activities: Array.isArray(trip.activities)
+      ? trip.activities
+          .filter(isPlainObject)
+          .map((a) => ({ ...a, image: migrateImagePath(a.image) }))
+      : [],
+    checklist: Array.isArray(trip.checklist) ? trip.checklist.filter(isPlainObject) : [],
+  };
+}
+
+function sanitizeMemories(memoriesByTrip) {
+  if (!isPlainObject(memoriesByTrip)) return null;
+  const out = {};
+  Object.entries(memoriesByTrip).forEach(([tripId, mem]) => {
+    if (!isPlainObject(mem)) return;
+    out[tripId] = {
+      ...mem,
+      photos: Array.isArray(mem.photos)
+        ? mem.photos.filter(isPlainObject).map((p) => ({ ...p, url: migrateImagePath(p.url) }))
+        : [],
+      journalEntries: Array.isArray(mem.journalEntries) ? mem.journalEntries : [],
+      stamps: Array.isArray(mem.stamps) ? mem.stamps : [],
+      highlights: Array.isArray(mem.highlights) ? mem.highlights : [],
+    };
+  });
+  return out;
+}
+
+const objectOr = (value, fallback) => (isPlainObject(value) ? value : fallback);
+
+function readStoredState() {
+  try {
+    if (typeof window === 'undefined' || !window.localStorage) return null;
+    return window.localStorage.getItem(STORAGE_KEY);
+  } catch {
+    // Storage can be blocked (privacy mode, disabled cookies)
+    return null;
+  }
+}
+
 function loadInitialState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = readStoredState();
     if (!raw) return defaultState;
     const parsed = JSON.parse(raw);
+    if (!isPlainObject(parsed)) return defaultState;
+
+    const trips = Array.isArray(parsed.trips)
+      ? parsed.trips.map(sanitizeTrip).filter(Boolean)
+      : [];
+    const safeTrips = trips.length > 0 ? trips : defaultState.trips;
+    const activeTripId = safeTrips.some((t) => t.id === parsed.activeTripId)
+      ? parsed.activeTripId
+      : safeTrips[0].id;
+
+    const parsedGroup = objectOr(parsed.groupState, null);
+    const groupState =
+      parsedGroup &&
+      Array.isArray(parsedGroup.travellers) &&
+      Array.isArray(parsedGroup.suggestions)
+        ? parsedGroup
+        : defaultState.groupState;
+
     return {
       ...defaultState,
       ...parsed,
-      trips:
-        Array.isArray(parsed.trips) && parsed.trips.length > 0
-          ? parsed.trips
-          : defaultState.trips,
-      groupState: parsed.groupState || defaultState.groupState,
-      compatibilityGroup: parsed.compatibilityGroup || defaultState.compatibilityGroup,
-      packingByTrip: parsed.packingByTrip || defaultState.packingByTrip,
-      expensesByTrip: parsed.expensesByTrip || defaultState.expensesByTrip,
-      readinessByTrip: parsed.readinessByTrip || defaultState.readinessByTrip,
-      passportByTrip: parsed.passportByTrip || defaultState.passportByTrip,
-      memoriesByTrip: parsed.memoriesByTrip || defaultState.memoriesByTrip,
-      adventureStartedByTrip:
-        parsed.adventureStartedByTrip || defaultState.adventureStartedByTrip,
+      user: { ...defaultState.user, ...objectOr(parsed.user, {}) },
+      dnaAnswers: { ...defaultState.dnaAnswers, ...objectOr(parsed.dnaAnswers, {}) },
+      trips: safeTrips,
+      activeTripId,
+      originalTripSnapshots: objectOr(parsed.originalTripSnapshots, {}),
+      groupState,
+      compatibilityGroup: Array.isArray(parsed.compatibilityGroup)
+        ? parsed.compatibilityGroup.filter(isPlainObject)
+        : defaultState.compatibilityGroup,
+      packingByTrip: objectOr(parsed.packingByTrip, defaultState.packingByTrip),
+      expensesByTrip: objectOr(parsed.expensesByTrip, defaultState.expensesByTrip),
+      readinessByTrip: objectOr(parsed.readinessByTrip, defaultState.readinessByTrip),
+      passportByTrip: objectOr(parsed.passportByTrip, defaultState.passportByTrip),
+      memoriesByTrip: sanitizeMemories(parsed.memoriesByTrip) || defaultState.memoriesByTrip,
+      adventureStartedByTrip: objectOr(
+        parsed.adventureStartedByTrip,
+        defaultState.adventureStartedByTrip
+      ),
     };
   } catch {
+    // Corrupt JSON or unexpected shape: fall back to the demo workspace
     return defaultState;
   }
 }
@@ -198,8 +283,8 @@ export function WaypointProvider({ children }) {
     return (
       state.passportByTrip[activeTrip.id] || {
         notes: `Saved offline travel brief for ${activeTrip.title} (${activeTrip.destination}).`,
-        contacts: /manali/i.test(activeTrip.destination)
-          ? DEFAULT_PASSPORT_CONTACTS.manali
+        contacts: /swat|mingora|kalam|malam jabba/i.test(activeTrip.destination)
+          ? DEFAULT_PASSPORT_CONTACTS.swat
           : DEFAULT_PASSPORT_CONTACTS.general,
       }
     );
@@ -224,7 +309,7 @@ export function WaypointProvider({ children }) {
         photos: [
           {
             id: `ph-${activeTrip.id}`,
-            url: activeTrip.heroImage || '/images/manali-hero.jpg',
+            url: activeTrip.heroImage || '/images/swat-valley.jpg',
             caption: `${activeTrip.destination} — cover memory`,
             date: activeTrip.dates,
           },
@@ -362,7 +447,7 @@ export function WaypointProvider({ children }) {
     const newTrip = {
       id,
       title: newTripInput.title || 'New Adventure',
-      destination: newTripInput.destination || 'Himachal Valley',
+      destination: newTripInput.destination || 'Swat Valley',
       dates: newTripInput.dates || '15–19 May 2027',
       travellersLabel: `${newTripInput.travellersCount || 2} Adults`,
       travellersCount: Number(newTripInput.travellersCount) || 2,
@@ -370,7 +455,7 @@ export function WaypointProvider({ children }) {
       budgetLimit: Number(newTripInput.budgetLimit) || 25000,
       baseStayCost: Number(newTripInput.baseStayCost) || 8000,
       baseTransportCost: Number(newTripInput.baseTransportCost) || 3500,
-      heroImage: newTripInput.heroImage || '/images/manali-hero.jpg',
+      heroImage: newTripInput.heroImage || '/images/swat-valley.jpg',
       activePlanBId: null,
       activities: newTripInput.activities || [
         {
@@ -385,7 +470,7 @@ export function WaypointProvider({ children }) {
           category: 'Culture',
           energy: 'Low',
           indoor: false,
-          image: newTripInput.heroImage || '/images/old-manali.jpg',
+          image: newTripInput.heroImage || '/images/mountain-cafe.jpg',
           notes: 'Settle in and explore the neighborhood slowly.',
         },
         {
@@ -400,7 +485,7 @@ export function WaypointProvider({ children }) {
           category: 'Nature',
           energy: 'Medium',
           indoor: false,
-          image: '/images/solang-valley.jpg',
+          image: '/images/malam-jabba.jpg',
           notes: 'Morning exploration before midday sun.',
         },
       ],
@@ -476,7 +561,7 @@ export function WaypointProvider({ children }) {
       id: `act-${Date.now()}-${Math.floor(Math.random() * 1000)}`,
       day: Number(activity.day) || 1,
       title: activity.title || 'New Experience',
-      zone: activity.zone || 'Old Manali',
+      zone: activity.zone || 'Mingora',
       startTime: activity.startTime || '11:00',
       durationMins: Number(activity.durationMins) || 90,
       transitFromPrevMins: Number(activity.transitFromPrevMins) || 25,
@@ -484,7 +569,7 @@ export function WaypointProvider({ children }) {
       category: activity.category || 'Nature',
       energy: activity.energy || 'Medium',
       indoor: Boolean(activity.indoor),
-      image: activity.image || '/images/manali-hero.jpg',
+      image: activity.image || '/images/swat-valley.jpg',
       notes: activity.notes || '',
     };
     updateActiveTrip((trip) => ({
@@ -728,7 +813,7 @@ export function WaypointProvider({ children }) {
     const newSug = {
       id: `gs-${Date.now()}`,
       title: suggestion.title,
-      zone: suggestion.zone || 'Old Manali',
+      zone: suggestion.zone || 'Mingora',
       cost: Number(suggestion.cost) || 800,
       durationMins: Number(suggestion.durationMins) || 120,
       category: suggestion.category || 'Nature',
@@ -897,7 +982,7 @@ export function WaypointProvider({ children }) {
         },
       };
     });
-    showToast(`Logged "${expense.title}" (Rs. ${Number(expense.amount).toLocaleString('en-IN')})`, 'success');
+    showToast(`Logged "${expense.title}" (Rs. ${Number(expense.amount).toLocaleString('en-PK')})`, 'success');
   };
 
   const deleteExpenseItem = (expenseId) => {
@@ -986,9 +1071,13 @@ export function WaypointProvider({ children }) {
   };
 
   const resetDemoData = () => {
-    localStorage.removeItem(STORAGE_KEY);
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Storage unavailable: the in-memory reset below still applies
+    }
     setState(defaultState);
-    showToast('Reset demo workspace to Manali Adventure defaults', 'info');
+    showToast('Reset demo workspace to Swat Valley Adventure defaults', 'info');
   };
 
   return (

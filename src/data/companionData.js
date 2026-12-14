@@ -58,7 +58,7 @@ export const CURATED_DESTINATIONS = [
     companionsFit: ['Family', 'Friends', 'Couple'],
     personalities: ['The Thrill Seeker', 'The Mindful Explorer', 'The Alpine Nomad'],
     interests: ['Nature & Outdoors', 'Thrill & Adventure', 'Food Exploration', 'Relax & Unwind'],
-    image: '/images/solang-valley.jpg',
+    image: '/images/malam-jabba.jpg',
     tagline: 'Emerald river valleys, alpine lake bowls, and high mountain meadow passes.',
     whyMatch:
       'High-value mountain escape with accessible scenic lakes, riverside trout kitchens, and thrilling jeep tracks to Babusar Top.',
@@ -71,9 +71,9 @@ export const CURATED_DESTINATIONS = [
     ],
   },
   {
-    id: 'dest-manali',
-    name: 'Manali Valley',
-    region: 'Himachal Pradesh',
+    id: 'dest-chitral',
+    name: 'Chitral & Kalash Valleys',
+    region: 'Khyber Pakhtunkhwa',
     climate: 'Mountain',
     budgetTier: 'Moderate',
     estimatedBudget: 28500,
@@ -81,16 +81,16 @@ export const CURATED_DESTINATIONS = [
     companionsFit: ['Couple', 'Friends', 'Solo', 'Family'],
     personalities: ['The Thrill Seeker', 'The Culinary Wanderer', 'The Cultural Storyteller'],
     interests: ['Thrill & Adventure', 'Nature & Outdoors', 'Culture & Heritage', 'Food Exploration'],
-    image: '/images/manali-hero.jpg',
-    tagline: 'Cedar temple groves, Solang ridge paragliding, and cozy Old Manali cafe terraces.',
+    image: '/images/malam-jabba.jpg',
+    tagline: 'Tirich Mir views, Kalash village festivals, and the high Lowari and Shandur passes.',
     whyMatch:
-      'Seamlessly pairs adrenaline sports with slow forest walks, thermal springs, and vibrant Himalayan cafe culture.',
+      'Pairs high-pass road adventure with slow village walks, living Kalash heritage, and hearty Chitrali home cooking.',
     activities: [
-      'Solang Valley Paragliding & Snow',
-      'Atal Tunnel & Sissu Waterfall Loop',
-      'Old Manali Heritage & Cafe Trail',
-      'Hidimba Devi Cedar Temple Walk',
-      'Jogini Waterfall Pine Trek',
+      'Shahi Qila & Shahi Masjid Heritage Walk',
+      'Bumburet Kalash Village & Museum Visit',
+      'Garam Chashma Hot Springs Day Trip',
+      'Shandur Pass Polo Ground Drive',
+      'Chitrali Home-Kitchen Tasting',
     ],
   },
   {
@@ -104,7 +104,7 @@ export const CURATED_DESTINATIONS = [
     companionsFit: ['Family', 'Couple', 'Friends'],
     personalities: ['The Mindful Explorer', 'The Cultural Storyteller'],
     interests: ['Nature & Outdoors', 'Culture & Heritage', 'Relax & Unwind', 'Food Exploration'],
-    image: '/images/hidimba-temple.jpg',
+    image: '/images/swat-valley.jpg',
     tagline: 'Misty cedar ridges, ancient Buddhist stupas, and orchard-lined river bends.',
     whyMatch:
       'Gentle mountain pacing with rich Gandhara heritage, pine chairlifts, and family-friendly resort valleys.',
@@ -126,7 +126,7 @@ export const CURATED_DESTINATIONS = [
     companionsFit: ['Couple', 'Solo', 'Cultural'],
     personalities: ['The Cultural Storyteller', 'The Culinary Wanderer', 'The Mindful Explorer'],
     interests: ['Culture & Heritage', 'Food Exploration', 'Relax & Unwind'],
-    image: '/images/old-manali.jpg',
+    image: '/images/mountain-cafe.jpg',
     tagline: 'Lantern-lit wooden alleys, bamboo dawn groves, and centuries-old tea houses.',
     whyMatch:
       'Curated for deep cultural immersion, artisan dining, and meditative mornings among temple gardens.',
@@ -142,68 +142,68 @@ export const CURATED_DESTINATIONS = [
 export const SURPRISE_ME_POOL = [
   {
     id: 'sm-1',
-    destination: 'Manali',
-    title: 'Secret Pine Meadow Above Jana Village',
+    destination: 'Swat',
+    title: 'Secret Pine Meadow Above Miandam Village',
     category: 'Hidden Gems',
     timeMins: 120,
     budgetTier: 'Budget Friendly',
     cost: 350,
-    zone: 'Naggar',
+    zone: 'Miandam',
     bestTime: 'Late Morning',
     description:
-      'Skip the crowded Mall Road strip for a quiet wooden trail behind Jana leading to an orchard overlook with homemade siddu.',
+      'Skip the busy Mingora bazaar for a quiet terraced trail above Miandam leading to an orchard overlook with fresh paratha and chai.',
   },
   {
     id: 'sm-2',
-    destination: 'Manali',
-    title: 'Riverside Trout & Wood-Fired Sourdough',
+    destination: 'Swat',
+    title: 'Riverside Trout & Tandoori Naan',
     category: 'Local Food Experiences',
     timeMins: 90,
     budgetTier: 'Moderate',
     cost: 950,
-    zone: 'Old Manali',
+    zone: 'Madyan',
     bestTime: 'Lunch / Sunset',
     description:
-      'Tucked beside the Manalsu stream—order crisp mountain trout paired with warm ginger-lemon honey tea.',
+      'Tucked beside the Swat River—order crisp mountain trout paired with warm green kahwa.',
   },
   {
     id: 'sm-3',
-    destination: 'Manali',
-    title: 'Kothi Gorge Dawn Photography Bend',
+    destination: 'Swat',
+    title: 'Bahrain Gorge Dawn Photography Bend',
     category: 'Photography Spots',
     timeMins: 60,
     budgetTier: 'Budget Friendly',
     cost: 200,
-    zone: 'Solang Valley',
+    zone: 'Bahrain',
     bestTime: '06:45 AM',
     description:
-      'Low valley mist curls right past the limestone cliff bend before highway traffic starts.',
+      'Low valley mist curls right past the river bend before highway traffic starts.',
   },
   {
     id: 'sm-4',
-    destination: 'Manali',
-    title: 'Sethans Igloo & Snow-Shoe Forest Loop',
+    destination: 'Swat',
+    title: 'Malam Jabba Snow-Shoe Forest Loop',
     category: 'Outdoor Activities',
     timeMins: 180,
     budgetTier: 'Moderate',
     cost: 1500,
-    zone: 'Gulaba Ridge',
+    zone: 'Malam Jabba',
     bestTime: 'Morning',
     description:
-      'Guided soft-snow walk through silent oak and pine glades far from main tourist ropeways.',
+      'Guided soft-snow walk through silent pine glades away from the main chairlift crowds.',
   },
   {
     id: 'sm-5',
-    destination: 'Manali',
-    title: 'Nasogi Cliffside Tea Terrace',
+    destination: 'Swat',
+    title: 'Gabin Jabba Meadow Tea Terrace',
     category: 'Scenic Viewpoints',
     timeMins: 60,
     budgetTier: 'Budget Friendly',
     cost: 250,
-    zone: 'Dhungri Forest',
+    zone: 'Gabin Jabba',
     bestTime: '16:30 PM',
     description:
-      'Unobstructed golden-hour light hitting the snow-dusted Pir Panjal wall across the Beas.',
+      'Unobstructed golden-hour light over rolling alpine meadows and snow-dusted Hindu Kush ridges.',
   },
   {
     id: 'sm-6',
@@ -352,7 +352,7 @@ export function generatePackingListForTrip(trip, dnaAnswers, weatherScenario = '
   const days = Math.max(2, Number(trip?.days) || 5);
   const acts = trip?.activities || [];
   const hasThrill = acts.some((a) => a.category === 'Thrill' || /trek|hike|paragliding|snow/i.test(a.title));
-  const isMountain = /manali|hunza|skardu|naran|ladakh|swat|himachal/i.test(dest);
+  const isMountain = /hunza|skardu|naran|kaghan|swat|kalam|gilgit|chitral|neelum|murree|deosai|fairy meadows/i.test(dest);
   const isRainy = weatherScenario === 'rainy-day' || trip?.activePlanBId === 'rainy-day';
   const isFamily = dnaAnswers?.companions === 'Family';
 
@@ -409,33 +409,33 @@ export function generatePackingListForTrip(trip, dnaAnswers, weatherScenario = '
 }
 
 export const INITIAL_EXPENSE_DATA = {
-  participants: ['Aarav', 'Meera', 'Kabir', 'Rhea'],
+  participants: ['Ali', 'Ayesha', 'Hamza', 'Zara'],
   expenses: [
     {
       id: 'exp-1',
       title: 'Mountain Timber Stay (Hotel)',
       category: 'Stay',
       amount: 12000,
-      paidBy: 'Aarav',
-      sharedBy: ['Aarav', 'Meera', 'Kabir', 'Rhea'],
+      paidBy: 'Ali',
+      sharedBy: ['Ali', 'Ayesha', 'Hamza', 'Zara'],
       date: '10 Mar 2027',
     },
     {
       id: 'exp-2',
-      title: 'Old Manali Cafes & Trout Dinner (Food)',
+      title: 'Mingora Cafes & Trout Dinner (Food)',
       category: 'Food',
       amount: 4000,
-      paidBy: 'Meera',
-      sharedBy: ['Aarav', 'Meera', 'Kabir', 'Rhea'],
+      paidBy: 'Ayesha',
+      sharedBy: ['Ali', 'Ayesha', 'Hamza', 'Zara'],
       date: '11 Mar 2027',
     },
     {
       id: 'exp-3',
-      title: 'Valley Cab & Atal Tunnel Transfer (Transport)',
+      title: 'Valley Cab & Kalam Road Transfer (Transport)',
       category: 'Transport',
       amount: 6000,
-      paidBy: 'Kabir',
-      sharedBy: ['Aarav', 'Meera', 'Kabir', 'Rhea'],
+      paidBy: 'Hamza',
+      sharedBy: ['Ali', 'Ayesha', 'Hamza', 'Zara'],
       date: '12 Mar 2027',
     },
   ],
@@ -443,41 +443,41 @@ export const INITIAL_EXPENSE_DATA = {
 
 export const CULTURE_GUIDES = [
   {
-    id: 'manali',
-    matchKeywords: ['manali', 'himachal', 'solang', 'vashisht'],
-    destination: 'Manali & Kullu Valley',
-    regionTag: 'Indian Himalayas • Curated Sample Guide',
+    id: 'swat',
+    matchKeywords: ['swat', 'mingora', 'malam jabba', 'kalam', 'madyan', 'bahrain', 'chitral'],
+    destination: 'Swat Valley & Malam Jabba',
+    regionTag: 'Hindu Kush, Khyber Pakhtunkhwa • Curated Sample Guide',
     overview:
-      'Mountain hospitality in Kullu–Manali blends Pahadi village traditions, sacred cedar groves, and slow Tibetan-influenced cafe culture.',
+      'Swat hospitality blends Pashtun warmth, Gandhara heritage, carved wooden mosques, and riverside chai culture.',
     customs: [
-      'Remove shoes before entering wooden temple courtyards such as Hidimba Devi and Manu Temple.',
-      'Ask politely before photographing elders, artisans, or inside active shrine sanctums.',
-      'Respect "Devta" forest patches—leave cedar branches, offerings, and stones undisturbed.',
+      'Remove shoes before entering mosques such as the historic wooden mosque in Kalam.',
+      'Ask politely before photographing elders, women, artisans, or family homes.',
+      'Accept tea when offered—hospitality (melmastia) is central to Pashtun culture.',
     ],
     etiquette: [
-      'Dress modestly (covered shoulders/knees) at village shrines and hot spring complexes.',
-      'Greet hosts with "Namaste" or "Julley" (common across Lahaul/Atal Tunnel side).',
+      'Dress modestly (covered shoulders/knees) in villages, bazaars, and religious sites.',
+      'Greet hosts with "Assalam-o-Alaikum"; "Staray mashay" (may you never be tired) is a warm Pashto welcome.',
       'Carry back all snack wrappers—mountain valleys have fragile waste management.',
     ],
     phrases: [
-      { phrase: 'Namaste / Julley', meaning: 'Warm greeting & thank you (Lahaul corridor)' },
-      { phrase: 'Kullu ki chai milegi?', meaning: 'Could we get local mountain tea?' },
-      { phrase: 'Yahan se rasta kaisa hai?', meaning: 'How is the trail/road ahead from here?' },
-      { phrase: 'Dhanyavaad', meaning: 'Thank you kindly' },
+      { phrase: 'Assalam-o-Alaikum', meaning: 'Peace be upon you (standard greeting)' },
+      { phrase: 'Manana', meaning: 'Thank you (Pashto)' },
+      { phrase: 'Yahan se rasta kaisa hai?', meaning: 'How is the trail/road ahead from here? (Urdu)' },
+      { phrase: 'Shukriya', meaning: 'Thank you kindly (Urdu)' },
     ],
     foodPicks: [
-      { dish: 'Himachali Siddu', note: 'Steamed wheat bun stuffed with walnut/spiced paste, served with warm ghee.' },
-      { dish: 'Fresh River Trout', note: 'Locally pan-seared Kullu trout with herbs along Old Manali streams.' },
-      { dish: 'Dham Platter', note: 'Traditional festive meal of rajma, madra, and sweet rice.' },
+      { dish: 'Chapli Kabab', note: 'Flat spiced minced-meat kabab, pan-fried and served with naan.' },
+      { dish: 'Swat River Trout', note: 'Fried or grilled mountain trout at riverside eateries in Madyan and Bahrain.' },
+      { dish: 'Kabuli Pulao', note: 'Fragrant rice with tender meat, carrots, and raisins.' },
     ],
     considerations: [
       'General Mountain Guidance: Weather changes rapidly above 2,500m; carry cash as uphill stalls often lack reliable card networks.',
-      'Sample Destination Note: Early morning departures (before 08:00) help avoid Solang–Atal Tunnel bottleneck traffic.',
+      'Sample Destination Note: Early morning departures (before 08:00) help avoid Mingora–Kalam road traffic.',
     ],
   },
   {
     id: 'hunza',
-    matchKeywords: ['hunza', 'skardu', 'naran', 'swat', 'gilgit', 'pakistan'],
+    matchKeywords: ['hunza', 'skardu', 'naran', 'kaghan', 'gilgit', 'deosai', 'pakistan'],
     destination: 'Northern Mountain Valleys (Hunza / Skardu / Naran)',
     regionTag: 'Karakoram & Hindukush • Curated Sample Guide',
     overview:
@@ -544,15 +544,15 @@ export const CULTURE_GUIDES = [
 ];
 
 export const DEFAULT_PASSPORT_CONTACTS = {
-  manali: [
-    { label: 'Local Tourist Helpline (HP)', value: '1364 / +91-1902-252325 (Sample)' },
-    { label: 'Mountain Stay Desk', value: 'Pinecone Timber Cottage, Old Manali' },
-    { label: 'Medical Aid / Mission Hospital', value: 'Mall Road Clinic, Manali' },
-    { label: 'Emergency Universal', value: '112' },
+  swat: [
+    { label: 'Rescue & Ambulance (KP)', value: '1122' },
+    { label: 'Mountain Stay Desk', value: 'Pinecone Timber Guesthouse, Mingora (Sample)' },
+    { label: 'Medical Aid', value: 'Saidu Teaching Hospital, Saidu Sharif' },
+    { label: 'Police Emergency', value: '15' },
   ],
   general: [
     { label: 'Accommodation Front Desk', value: 'Confirmed Local Homestay / Lodge' },
     { label: 'Local Valley Driver / Transfer', value: 'Pre-booked Shared / Private Cab' },
-    { label: 'Emergency Helpline', value: '112 / Local Rescue Desk' },
+    { label: 'Emergency Helpline', value: '1122 Rescue / 15 Police' },
   ],
 };
